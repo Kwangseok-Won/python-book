@@ -1,0 +1,19 @@
+# SLAM 12교시 · 12교시: slam_toolbox 설정(online_async). 적지 않은 값은 slam_toolbox 기본값을 쓴다
+slam_toolbox:
+  ros__parameters:
+    use_sim_time: true
+    mode: mapping
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    resolution: 0.05              # 11장 격자도구.py와 같은 5cm 칸
+    max_laser_range: 8.0          # 11장 라이다와 같은 8m
+    minimum_travel_distance: 0.2  # 이만큼 움직이거나
+    minimum_travel_heading: 0.2   # 이만큼 돌 때마다 포즈 그래프에 꼭짓점을 하나 더한다
+    map_update_interval: 1.0
+    transform_publish_period: 0.05
+    use_scan_matching: true
+    do_loop_closing: true         # 직접 해 보기: false로 바꿔 지도를 비교한다
+    loop_search_maximum_distance: 3.0
+    loop_match_minimum_chain_size: 10

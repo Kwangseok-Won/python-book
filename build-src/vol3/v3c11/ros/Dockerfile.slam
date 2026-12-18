@@ -1,0 +1,15 @@
+# 3권 11장 SLAM 실습용: ROS 2 Lyrical 위에 slam_toolbox와 지도 저장기(nav2 map_server)를 얹는다
+# 5장 이미지와 따로 만든다(ros 폴더에서): docker build -f Dockerfile.slam -t python-book-ros:lyrical-slam .
+FROM ros:lyrical-ros-base
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        python3-numpy \
+        ros-lyrical-slam-toolbox \
+        ros-lyrical-nav2-map-server \
+        ros-lyrical-tf2-ros-py \
+        ros-lyrical-tf2-tools \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /work
+# 모든 셸에서 ROS 2 환경을 불러온다
+RUN echo "source /opt/ros/lyrical/setup.bash" >> /root/.bashrc
+ENTRYPOINT ["/ros_entrypoint.sh"]
+CMD ["bash"]
