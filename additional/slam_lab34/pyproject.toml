@@ -1,0 +1,12 @@
+[project]
+name = "slam-lab-day3-4"
+version = "0.1.0"
+description = "로봇 SLAM 3·4일차 실습판 (13~24교시)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.5.4",
+    "scipy==1.18.1",
+    "matplotlib==3.11.2",
+    "mujoco==3.17.0",
+    "opencv-python-headless==5.0.0.93",
+]
